@@ -48,7 +48,7 @@ export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
           rotationX: rotateX,
           rotationY: rotateY,
           transformPerspective: 600,
-          duration: 0.15,
+          duration: 0,
           ease: "none",
           overwrite: "auto",
         });
@@ -58,7 +58,7 @@ export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
           y: 0,
           rotationX: 0,
           rotationY: 0,
-          duration: 0.15,
+          duration: 0,
           ease: "none",
           overwrite: "auto",
         });
@@ -76,7 +76,7 @@ export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
       y: 0,
       rotationX: 0,
       rotationY: 0,
-      duration: 0.15,
+      duration: 0,
       ease: "none",
       overwrite: "auto",
     });
