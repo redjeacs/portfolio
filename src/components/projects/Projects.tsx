@@ -56,7 +56,7 @@ export default function Projects() {
         tl.add(cardTl, i * spacing);
       });
 
-      // Trim the timeline to start with Card 0 centered (0.5) and end with the last card centered
+      // Card Centering
       const startTime = 0.5;
       const endTime = (total - 1) * spacing + 0.5;
       const activeDuration = Math.max(endTime - startTime, 0.1);
@@ -70,17 +70,19 @@ export default function Projects() {
         { time: endTime, duration: activeDuration, ease: "none" },
       );
 
-      // 3. Pin & scrub vertically, automatically unpinning after the last card
+      // Card Snapping & Unpin Last Project
       const st = ScrollTrigger.create({
         trigger: containerRef.current,
-        start: "top top",
+        start: () => {
+          const nav = document.querySelector("nav");
+          return `top ${nav ? nav.offsetHeight : 100}px`;
+        },
         end: () => `+=${Math.max(total - 1, 1) * 500}`,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
         scrub: 0.5,
         animation: scrubTl,
-        // Snap smoothly to each individual project card
         snap:
           total > 1
             ? {
@@ -92,7 +94,7 @@ export default function Projects() {
             : undefined,
       });
 
-      // 4. Sync horizontal drag directly with page scroll
+      // Horizontal Drag & Scroll Sync
       Draggable.create(".drag-proxy", {
         type: "x",
         trigger: ".cards",
@@ -117,9 +119,9 @@ export default function Projects() {
     <div
       id="projects"
       ref={containerRef}
-      className="relative isolate z-0 h-screen flex justify-center items-center text-xl md:text-3xl font-bold"
+      className="relative isolate z-0 h-[calc(100vh-120px)] flex justify-center items-center text-xl md:text-3xl font-bold"
     >
-      <div className="gallery relative w-full h-screen max-h-screen flex items-center justify-center">
+      <div className="gallery relative w-full h-full max-h-screen flex items-center justify-center">
         <ul className="cards relative w-full h-full flex items-center justify-center">
           {projectsConfig.map((project) => (
             <li className="card absolute" key={project.id}>
