@@ -20,10 +20,8 @@ export default function Projects() {
 
       const spacing = 0.1;
 
-      // 1. Start all cards off-screen to the right
       gsap.set(cards, { xPercent: 400, opacity: 0, scale: 0 });
 
-      // 2. Build a finite timeline so Card 0 starts centered and the last card ends centered
       const tl = gsap.timeline({ paused: true });
 
       cards.forEach((card, i) => {
@@ -124,7 +122,7 @@ export default function Projects() {
       <div className="gallery relative w-full h-screen max-h-screen flex items-center justify-center">
         <ul className="cards relative w-full h-full flex items-center justify-center">
           {projectsConfig.map((project) => (
-            <li className="card absoute" key={project.id}>
+            <li className="card absolute" key={project.id}>
               <ProjectCard
                 config={project}
                 copy={
