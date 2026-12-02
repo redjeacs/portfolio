@@ -77,7 +77,9 @@ export default function Projects() {
         trigger: containerRef.current,
         start: "top top",
         end: () => `+=${Math.max(total - 1, 1) * 500}`,
-        pin: ".gallery",
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1,
         scrub: 0.5,
         animation: scrubTl,
         // Snap smoothly to each individual project card
