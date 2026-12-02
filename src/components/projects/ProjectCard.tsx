@@ -28,7 +28,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ config, copy }) => {
   const isChinese = i18n.language?.startsWith("zh");
 
   return (
-    <article className="group max-w-sm w-full max-h-[80vh] bg-white rounded-xl shadow-md overflow-hidden flex flex-col transform transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+    <article className="group max-w-sm w-[80vw] max-h-[80vh] bg-white rounded-xl shadow-md overflow-hidden flex flex-col transform transition duration-200 hover:-translate-y-1 hover:shadow-xl">
       {/* Image Container */}
       <div className="w-full h-48 overflow-hidden bg-gray-100">
         <img

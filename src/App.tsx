@@ -8,7 +8,7 @@ import { ViewProvider } from "./contexts/ViewContext";
 function App() {
   return (
     <>
-      <main className="p-2">
+      <main>
         <ViewProvider>
           <Navigation />
           <HeroToAbout />

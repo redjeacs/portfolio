@@ -18,7 +18,7 @@ export default function HeroToAbout() {
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") toggleView();
       }}
-      className="min-h-screen w-full flex items-center justify-center overflow-hidden px-4 md:px-6 cursor-pointer select-none"
+      className="min-h-[80vh] w-full flex items-center justify-center overflow-hidden px-4 md:px-6 mb-8 mt-14 cursor-pointer select-none"
     >
       <div
         className={`w-full flex items-center justify-center ${
