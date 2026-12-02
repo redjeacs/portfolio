@@ -63,7 +63,6 @@ export default function Projects() {
       const endTime = (total - 1) * spacing + 0.5;
       const activeDuration = Math.max(endTime - startTime, 0.1);
 
-      // Set initial frame immediately so Card 0 is visible before scrolling
       tl.time(startTime);
 
       const scrubTl = gsap.timeline({ paused: true });
@@ -81,6 +80,7 @@ export default function Projects() {
         pin: ".gallery",
         scrub: 0.5,
         animation: scrubTl,
+        // Snap smoothly to each individual project card
         snap:
           total > 1
             ? {
@@ -93,20 +93,18 @@ export default function Projects() {
       });
 
       // 4. Sync horizontal drag directly with page scroll
-      let startScroll = 0;
-
       Draggable.create(".drag-proxy", {
         type: "x",
         trigger: ".cards",
         onPress() {
-          startScroll = st.scroll();
+          this.startScroll = st.scroll();
         },
         onDrag() {
           const dragSpeed = 1.5;
           const targetScroll = gsap.utils.clamp(
             st.start,
             st.end,
-            startScroll + (this.startX - this.x) * dragSpeed,
+            this.startScroll + (this.startX - this.x) * dragSpeed,
           );
           st.scroll(targetScroll);
         },
@@ -116,14 +114,15 @@ export default function Projects() {
   );
 
   return (
-    <div ref={containerRef} id="projects" className="relative w-full">
-      <div className="gallery relative w-full h-screen overflow-hidden flex justify-center items-center">
-        <ul className="cards relative w-56 aspect-[9/16] cursor-grab active:cursor-grabbing select-none">
+    <div
+      id="projects"
+      ref={containerRef}
+      className="relative isolate z-0 h-screen flex justify-center items-center text-xl md:text-3xl font-bold"
+    >
+      <div className="gallery relative w-full h-screen max-h-screen flex items-center justify-center">
+        <ul className="cards relative w-full h-full flex items-center justify-center">
           {projectsConfig.map((project) => (
-            <li
-              key={project.id}
-              className="absolute inset-0 rounded-xl list-none"
-            >
+            <li className="card absoute" key={project.id}>
               <ProjectCard
                 config={project}
                 copy={
@@ -135,9 +134,9 @@ export default function Projects() {
             </li>
           ))}
         </ul>
-      </div>
 
-      <div className="drag-proxy invisible absolute" />
+        <div className="drag-proxy invisible absolute inset-0 pointer-events-none" />
+      </div>
     </div>
   );
 }
