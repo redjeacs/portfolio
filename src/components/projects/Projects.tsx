@@ -18,7 +18,7 @@ export default function Projects() {
       const total = cards.length;
       if (!total) return;
 
-      const spacing = 0.1;
+      const spacing = 0.11;
 
       gsap.set(cards, { xPercent: 400, opacity: 0, scale: 0 });
 
