@@ -11,12 +11,25 @@ gsap.registerPlugin(ScrollTrigger, Draggable);
 export default function Projects() {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
+  const total = projectsConfig.length;
 
   useGSAP(
     () => {
       const cards = gsap.utils.toArray<HTMLElement>(".cards li");
       const total = cards.length;
       if (!total) return;
+
+      const getNavHeight = () => {
+        const nav = document.querySelector("nav");
+        return nav ? nav.offsetHeight : 120;
+      };
+
+      const syncLayout = () => {
+        const navH = getNavHeight();
+        containerRef.current?.style.setProperty("--nav-h", `${navH}px`);
+      };
+
+      syncLayout();
 
       const spacing = 0.11;
 
@@ -75,14 +88,12 @@ export default function Projects() {
         trigger: containerRef.current,
         start: () => {
           const nav = document.querySelector("nav");
-          return `top ${nav ? nav.offsetHeight : 100}px`;
+          return `top ${nav ? nav.offsetHeight : 120}px`;
         },
         end: () => `+=${Math.max(total - 1, 1) * 500}`,
-        pin: true,
-        pinSpacing: true,
-        anticipatePin: 1,
         scrub: 0.5,
         animation: scrubTl,
+        markers: true,
         snap:
           total > 1
             ? {
@@ -111,33 +122,55 @@ export default function Projects() {
           st.scroll(targetScroll);
         },
       });
+
+      let rafId: number;
+      const ro = new ResizeObserver(() => {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+      });
+      ro.observe(document.body);
+
+      return () => {
+        cancelAnimationFrame(rafId);
+        ro.disconnect();
+      };
     },
     { scope: containerRef },
   );
+
+  const trackHeight = `calc(100vh - var(--nav-h, 120px) + ${Math.max(total - 1, 1) * 500}px)`;
 
   return (
     <div
       id="projects"
       ref={containerRef}
-      className="relative isolate z-0 h-[calc(100vh-120px)] flex justify-center items-center text-xl md:text-3xl font-bold"
+      style={{ height: trackHeight }}
+      className="relative isolate z-0 text-xl md:text-3xl font-bold"
     >
-      <div className="gallery relative w-full h-full max-h-screen flex items-center justify-center">
-        <ul className="cards relative w-full h-full flex items-center justify-center">
-          {projectsConfig.map((project) => (
-            <li className="card absolute" key={project.id}>
-              <ProjectCard
-                config={project}
-                copy={
-                  t(project.translationKey, {
-                    returnObjects: true,
-                  }) as ProjectCopy
-                }
-              />
-            </li>
-          ))}
-        </ul>
-
-        <div className="drag-proxy invisible absolute inset-0 pointer-events-none" />
+      <div
+        style={{
+          top: "var(--nav-h, 120px)",
+          height: "calc(100vh - var(--nav-h, 120px))",
+        }}
+        className="sticky w-full flex justify-center items-center overflow-hidden text-xl md:text-3xl font-bold"
+      >
+        <div className="gallery relative w-full h-full max-h-screen flex items-center justify-center">
+          <ul className="cards relative w-full h-full flex items-center justify-center">
+            {projectsConfig.map((project) => (
+              <li className="card absolute" key={project.id}>
+                <ProjectCard
+                  config={project}
+                  copy={
+                    t(project.translationKey, {
+                      returnObjects: true,
+                    }) as ProjectCopy
+                  }
+                />
+              </li>
+            ))}
+          </ul>
+          <div className="drag-proxy invisible absolute inset-0 pointer-events-none" />
+        </div>
       </div>
     </div>
   );
