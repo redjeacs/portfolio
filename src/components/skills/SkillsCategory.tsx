@@ -11,76 +11,65 @@ interface SkillsCategoryProps {
 
 export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
   const { t } = useTranslation();
-  const containerRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
-  const { contextSafe } = useGSAP({ scope: containerRef });
+  const radius = 200;
+  const maxScale = 2.5;
+  const duration = 0.5;
 
-  const handleMouseMove = contextSafe((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
+  useGSAP(
+    () => {
+      const stage = stageRef.current;
+      if (!stage) return;
 
-    const badges =
-      containerRef.current.querySelectorAll<HTMLElement>("[data-skill-badge]");
-    const repelRadius = 200;
-    const maxPush = 15;
+      const cards = gsap.utils.toArray<HTMLElement>(".card", stage);
 
-    badges.forEach((badge) => {
-      const rect = badge.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
+      const handleMouseMove = (e: MouseEvent) => {
+        const mx = e.clientX;
+        const my = e.clientY;
 
-      const deltaX = e.clientX - centerX;
-      const deltaY = e.clientY - centerY;
-      const distance = Math.hypot(deltaX, deltaY);
+        cards.forEach((card) => {
+          const r = card.getBoundingClientRect();
+          const d = Math.hypot(
+            mx - (r.left + r.width / 2),
+            my - (r.top + r.height / 2),
+          );
+          const p = gsap.utils.clamp(
+            0,
+            1,
+            gsap.utils.mapRange(0, radius, 1, 0, d),
+          );
 
-      if (distance < repelRadius) {
-        const force = (repelRadius - distance) / repelRadius;
-        const angle = Math.atan2(deltaY, deltaX);
-
-        const moveX = -Math.cos(angle) * force * maxPush;
-        const moveY = -Math.sin(angle) * force * maxPush;
-
-        const rotateY = -Math.cos(angle) * force * 18;
-        const rotateX = Math.sin(angle) * force * 18;
-
-        gsap.to(badge, {
-          x: moveX,
-          y: moveY,
-          rotationX: rotateX,
-          rotationY: rotateY,
-          transformPerspective: 600,
-          duration: 0,
-          ease: "none",
-          overwrite: "auto",
+          gsap.to(card, {
+            scale: 1 + (maxScale - 1) * p,
+            duration: duration,
+            overwrite: true,
+            ease: "power2.out",
+          });
         });
-      } else {
-        gsap.to(badge, {
-          x: 0,
-          y: 0,
-          rotationX: 0,
-          rotationY: 0,
-          duration: 0,
-          ease: "none",
-          overwrite: "auto",
+      };
+
+      const handleMouseLeave = (e: MouseEvent) => {
+        cards.forEach((card) => {
+          gsap.to(card, {
+            scale: 1,
+            duration: duration * 2,
+            overwrite: true,
+            ease: "power2.out",
+          });
         });
-      }
-    });
-  });
+      };
 
-  const handleMouseLeave = contextSafe(() => {
-    if (!containerRef.current) return;
-    const badges =
-      containerRef.current.querySelectorAll<HTMLElement>("[data-skill-badge]");
+      stage.addEventListener("mousemove", handleMouseMove);
+      stage.addEventListener("mouseleave", handleMouseLeave);
 
-    gsap.to(badges, {
-      x: 0,
-      y: 0,
-      rotationX: 0,
-      rotationY: 0,
-      duration: 0,
-      ease: "none",
-      overwrite: "auto",
-    });
-  });
+      return () => {
+        stage.removeEventListener("mousemove", handleMouseMove);
+        stage.removeEventListener("mouseleave", handleMouseLeave);
+      };
+    },
+    { scope: stageRef },
+  );
 
   return (
     <div className="flex flex-col cursor-default">
@@ -88,16 +77,15 @@ export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
         {t(`skills.categories.${category.translationKey}`)}
       </h3>
       <div
-        ref={containerRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
         style={{ perspective: "800px" }}
-        className="p-2 lg:p-5 max-w-[700px] rounded-xl border shadow-sm"
+        className="p-2 lg:p-5 max-w-94 rounded-xl border shadow-sm"
       >
-        <div className="flex flex-wrap gap-2.5 justify-center md:justify-start">
-          {category.skills.map((skill) => (
-            <SkillBadge key={skill.id} skill={skill} />
-          ))}
+        <div ref={stageRef} className="stage">
+          <div className="grid">
+            {category.skills.map((skill) => (
+              <SkillBadge key={skill.id} skill={skill} />
+            ))}
+          </div>
         </div>
       </div>
     </div>

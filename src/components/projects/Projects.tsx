@@ -93,7 +93,6 @@ export default function Projects() {
         end: () => `+=${Math.max(total - 1, 1) * 500}`,
         scrub: 0.5,
         animation: scrubTl,
-        markers: true,
         snap:
           total > 1
             ? {
