@@ -24,11 +24,16 @@ export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
 
       const cards = gsap.utils.toArray<HTMLElement>(".card", stage);
 
+      const scaleSetters = cards.map((card) => ({
+        x: gsap.quickTo(card, "scaleX", { duration, ease: "power2.out" }),
+        y: gsap.quickTo(card, "scaleY", { duration, ease: "power2.out" }),
+      }));
+
       const handleMouseMove = (e: MouseEvent) => {
         const mx = e.clientX;
         const my = e.clientY;
 
-        cards.forEach((card) => {
+        cards.forEach((card, i) => {
           const r = card.getBoundingClientRect();
           const d = Math.hypot(
             mx - (r.left + r.width / 2),
@@ -40,23 +45,16 @@ export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
             gsap.utils.mapRange(0, radius, 1, 0, d),
           );
 
-          gsap.to(card, {
-            scale: 1 + (maxScale - 1) * p,
-            duration: duration,
-            overwrite: true,
-            ease: "power2.out",
-          });
+          const targetScale = 1 + (maxScale - 1) * p;
+          scaleSetters[i].x(targetScale);
+          scaleSetters[i].y(targetScale);
         });
       };
 
-      const handleMouseLeave = (e: MouseEvent) => {
-        cards.forEach((card) => {
-          gsap.to(card, {
-            scale: 1,
-            duration: duration * 2,
-            overwrite: true,
-            ease: "power2.out",
-          });
+      const handleMouseLeave = () => {
+        scaleSetters.forEach((setter) => {
+          setter.x(1);
+          setter.y(1);
         });
       };
 
@@ -68,7 +66,7 @@ export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
         stage.removeEventListener("mouseleave", handleMouseLeave);
       };
     },
-    { scope: stageRef },
+    { scope: stageRef, dependencies: [category] },
   );
 
   return (
