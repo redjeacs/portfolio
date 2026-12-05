@@ -14,7 +14,7 @@ export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
   const stageRef = useRef<HTMLDivElement>(null);
 
   const radius = 200;
-  const maxScale = 2.5;
+  const maxScale = 1.3;
   const duration = 0.5;
 
   useGSAP(
@@ -24,6 +24,20 @@ export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
 
       const cards = gsap.utils.toArray<HTMLElement>(".card", stage);
 
+      // deterministic skillBadge scattering
+      cards.forEach((card, i) => {
+        const offsetX = Math.sin(i * 2.1) * 14; // -14px to +14px
+        const offsetY = Math.cos(i * 1.7) * 12; // -12px to +12px
+        const tilt = Math.sin(i * 3.3) * 3; // -6deg to +6deg
+
+        gsap.set(card, {
+          x: offsetX,
+          y: offsetY,
+          rotation: tilt,
+        });
+      });
+
+      // quickTo setters for higher performance
       const scaleSetters = cards.map((card) => ({
         x: gsap.quickTo(card, "scaleX", { duration, ease: "power2.out" }),
         y: gsap.quickTo(card, "scaleY", { duration, ease: "power2.out" }),
@@ -74,16 +88,14 @@ export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
       <h3 className="text-sm md:text-lg font-semibold">
         {t(`skills.categories.${category.translationKey}`)}
       </h3>
-      <div
-        style={{ perspective: "800px" }}
-        className="p-2 lg:p-5 max-w-94 rounded-xl border shadow-sm"
-      >
-        <div ref={stageRef} className="stage">
-          <div className="grid">
-            {category.skills.map((skill) => (
-              <SkillBadge key={skill.id} skill={skill} />
-            ))}
-          </div>
+      <div className="p-6 lg:p-8 max-w-md rounded-2xl border border-zinc-800/80 shadow-xl overflow-visible">
+        <div
+          ref={stageRef}
+          className="stage flex flex-wrap items-center justify-center gap-4 sm:gap-5 min-h-40"
+        >
+          {category.skills.map((skill) => (
+            <SkillBadge key={skill.id} skill={skill} />
+          ))}
         </div>
       </div>
     </div>

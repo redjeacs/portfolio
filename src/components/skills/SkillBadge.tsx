@@ -18,7 +18,7 @@ export const SkillBadge: React.FC<SkillBadgeProps> = ({ skill }) => {
                  backdrop-blur-md select-none will-change-transform"
     >
       <IconComponent className="card-icon w-4 h-4 xl:w-5 xl:h-5 shrink-0 text-emerald-400" />
-      <span className="card-title text-xs xl:text-sm font-medium tracking-wide whitespace-nowrap">
+      <span className="card-title text-[18px] xl:text-sm font-medium tracking-wide whitespace-nowrap">
         {skill.id}
       </span>
     </div>
