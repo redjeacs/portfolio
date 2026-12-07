@@ -14,7 +14,7 @@ export default function Skills() {
         {t("skills.title")}
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:px-8">
         {SkillsConfig.map((category) => (
           <SkillsCategory key={category.id} category={category} />
         ))}

@@ -18,8 +18,10 @@ import {
   SiGithub,
   SiSupabase,
   SiVercel,
+  SiGooglegemini,
+  SiPostman,
 } from "react-icons/si";
-import { Brain, LaptopIcon, DatabaseZap } from "lucide-react";
+import { Brain, LaptopIcon, DatabaseZap, Globe } from "lucide-react";
 
 export interface SkillsList {
   id: string;
@@ -60,12 +62,14 @@ export const SkillsConfig: SkillsList[] = [
     ],
   },
   {
-    id: "AI Engineering & Smart Data",
+    id: "AI & Smart Data",
     translationKey: "ai",
     skills: [
       { id: "RAG", icon: Brain },
+      { id: "Gemini API", icon: SiGooglegemini },
       { id: "LM Studio", icon: LaptopIcon },
       { id: "Pinecone Database", icon: DatabaseZap },
+      { id: "Beautiful Soup", icon: Globe },
     ],
   },
   {
@@ -76,6 +80,7 @@ export const SkillsConfig: SkillsList[] = [
       { id: "GitHub", icon: SiGithub },
       { id: "Supabase", icon: SiSupabase },
       { id: "Vercel", icon: SiVercel },
+      { id: "Postman", icon: SiPostman },
     ],
   },
 ];
