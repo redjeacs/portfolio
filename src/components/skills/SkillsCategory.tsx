@@ -85,7 +85,7 @@ export const SkillsCategory: React.FC<SkillsCategoryProps> = ({ category }) => {
 
   return (
     <div className="flex flex-col cursor-default">
-      <h3 className="text-sm md:text-lg font-semibold">
+      <h3 className="sm:pl-2 self-center sm:self-auto text-sm md:text-lg font-semibold">
         {t(`skills.categories.${category.translationKey}`)}
       </h3>
       <div className="p-6 lg:p-8 max-w-md rounded-2xl bg-(--stage-bg) border border-(--badge-border) shadow-(--stage-shadow) overflow-visible">
