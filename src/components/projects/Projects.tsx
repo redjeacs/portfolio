@@ -143,7 +143,7 @@ export default function Projects() {
     <div
       id="projects"
       ref={containerRef}
-      style={{ height: trackHeight }}
+      style={{ height: trackHeight, scrollMarginTop: "var(--nav-h, 120px)" }}
       className="relative isolate z-0 text-xl md:text-3xl font-bold"
     >
       <div
