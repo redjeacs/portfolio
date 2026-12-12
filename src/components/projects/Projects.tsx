@@ -108,6 +108,7 @@ export default function Projects() {
       Draggable.create(".drag-proxy", {
         type: "x",
         trigger: ".cards",
+        allowContextMenu: true,
         onPress() {
           this.startScroll = st.scroll();
         },
