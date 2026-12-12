@@ -9,6 +9,7 @@ function Navigation() {
   const { t, i18n } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(true);
   const previousScrollPosition = useRef(0);
+  const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { toggleView, showAbout } = useView();
 
   const changeLanguage = (lng: string) => {
@@ -26,19 +27,32 @@ function Navigation() {
     // Interactive Navbar Tracking
     const handleScroll = () => {
       const currentScrollPosition = window.scrollY;
+
+      if (scrollTimerRef.current) {
+        clearTimeout(scrollTimerRef.current);
+      }
+
       if (currentScrollPosition === 0) {
         setIsScrolled(true);
       } else if (currentScrollPosition > previousScrollPosition.current) {
         setIsScrolled(false);
       } else {
         setIsScrolled(true);
+        scrollTimerRef.current = setTimeout(() => {
+          setIsScrolled(false);
+        }, 1000);
       }
 
       previousScrollPosition.current = currentScrollPosition;
     };
 
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (scrollTimerRef.current) {
+        clearTimeout(scrollTimerRef.current);
+      }
+    };
   }, []);
 
   const scrollToSection = (sectionId: string) => {
