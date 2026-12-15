@@ -158,6 +158,9 @@ export default function Projects() {
           <ul className="cards relative w-full h-full flex items-center justify-center">
             {projectsConfig.map((project) => (
               <li className="card absolute" key={project.id}>
+                <div>
+                  <img src={project.gif} alt="project image" />
+                </div>
                 <ProjectCard
                   config={project}
                   copy={
