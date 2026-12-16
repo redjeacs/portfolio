@@ -1,4 +1,5 @@
 import watchlistGif from "@/assets/watchlist-demo.gif";
+import watchlistImg from "@/assets/watchlist-image.png";
 
 export interface ProjectConfig {
   id: string;
@@ -14,8 +15,8 @@ export const projectsConfig: ProjectConfig[] = [
   {
     id: "watchlist",
     translationKey: "projects.watchlist",
-    image: "",
-    gif: "",
+    image: watchlistImg,
+    gif: watchlistGif,
     tags: ["Next.js", "TypeScript", "Python", "RAG", "Pinecone", "Tailwind"],
     github: "https://github.com/redjeacs/watchlist",
     demo: "https://watchlist-beta-five.vercel.app/",
@@ -24,7 +25,7 @@ export const projectsConfig: ProjectConfig[] = [
     id: "social app",
     translationKey: "projects.social app",
     image: "",
-    gif: watchlistGif,
+    gif: "",
     tags: [
       "React",
       "Node.js",
