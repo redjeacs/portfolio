@@ -6,6 +6,8 @@
   line-height: 1.6;
   box-sizing: border-box;
   font-family: "Cactus Classical Serif";
+
+  --highlight: #e0e7ff;
 }
 
 html {
