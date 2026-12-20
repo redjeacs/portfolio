@@ -3,7 +3,6 @@ import { useState } from "react";
 import ProjectPreview from "./ProjectPreview";
 import { createPortal } from "react-dom";
 
-// Define the shape of the project object using an interface
 export interface ProjectCopy {
   title: string;
   description: string;
@@ -17,7 +16,7 @@ interface ProjectCardProps {
     github: string;
     demo: string;
   };
-  copy: ProjectCopy; // Passed down from t(..., { returnObjects: true })
+  copy: ProjectCopy;
 }
 
 const ProjectCard = ({ config, copy }: ProjectCardProps) => {
@@ -37,6 +36,7 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
         <ProjectPreview image={image} gif={gif} title={title} />
       </div>
       {isOpen &&
+        // Detail Project Card Modal
         createPortal(
           <div
             role="dialog"
@@ -45,18 +45,18 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative flex flex-col w-full h-full max-w-6xl overflow-hidden rounded-2xl bg-white/95 shadow-2xl border border-white/20"
+              className="relative flex flex-col w-full h-full max-w-6xl overflow-hidden rounded-2xl bg-(--nav-bg) shadow-2xl border border-(--badge-border)"
             >
               {/* Floating Close Button */}
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close project"
-                className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition hover:bg-black"
+                className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-(--stage-bg) backdrop-blur-md transition hover:bg-(--badge-bg) cursor-pointer"
               >
                 ✕
               </button>
-              <div className="w-full h-48 overflow-hidden bg-gray-100">
+              <div className="w-full h-48 overflow-hidden bg-(--nav-bg)">
                 <img
                   src={image}
                   alt={`${title} preview`}
@@ -67,13 +67,13 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
               {/* Content Body */}
               <div className="p-5 flex flex-col grow">
                 <h3
-                  className={`font-semibold text-gray-900 mb-2 ${isChinese ? "text-lg tracking-normal" : "text-xl tracking-tight"}`}
+                  className={`font-semibold mb-2 ${isChinese ? "text-lg tracking-normal" : "text-xl tracking-tight"}`}
                 >
                   {title}
                 </h3>
 
                 <p
-                  className={`text-gray-600 leading-relaxed mb-4 grow ${isChinese ? "text-xs tracking-normal" : "text-sm tracking-tight"}`}
+                  className={` leading-relaxed mb-4 grow ${isChinese ? "text-xs tracking-normal" : "text-sm tracking-tight"}`}
                 >
                   {description}
                 </p>
