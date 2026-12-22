@@ -9,6 +9,7 @@ function Navigation() {
   const { t, i18n } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(true);
   const previousScrollPosition = useRef(0);
+  const isHoveredRef = useRef(false);
   const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { toggleView, showAbout } = useView();
 
@@ -55,6 +56,23 @@ function Navigation() {
     };
   }, []);
 
+  const handleMouseEnter = () => {
+    isHoveredRef.current = true;
+    if (scrollTimerRef.current) {
+      clearTimeout(scrollTimerRef.current);
+    }
+    setIsScrolled(true);
+  };
+
+  const handleMouseLeave = () => {
+    isHoveredRef.current = false;
+    if (window.scrollY > 0) {
+      scrollTimerRef.current = setTimeout(() => {
+        setIsScrolled(false);
+      }, 1000);
+    }
+  };
+
   const scrollToSection = (sectionId: string) => {
     // Toggle Page Anchors
     const element = document.getElementById(sectionId);
@@ -64,7 +82,11 @@ function Navigation() {
   };
 
   return (
-    <>
+    <div
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="z-10 fixed top-0 left-0 w-full h-10"
+    >
       <nav
         className={`z-10 fixed top-0 left-0 w-full max-w-vw max-h-vh flex justify-center gap-2 md:gap-4 p-4 transition-transform duration-300 bg-(--nav-bg) ${
           isScrolled ? "translate-y-0" : "-translate-y-full"
@@ -134,7 +156,7 @@ function Navigation() {
           )}
         </button>
       </div>
-    </>
+    </div>
   );
 }
 
