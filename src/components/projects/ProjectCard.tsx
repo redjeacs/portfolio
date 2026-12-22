@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProjectPreview from "./ProjectPreview";
 import { createPortal } from "react-dom";
 
@@ -29,6 +29,12 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
   const { image, gif, tags, demo, github } = config;
 
   const isChinese = i18n.language?.startsWith("zh");
+
+  useEffect(() => {
+    isOpen
+      ? (document.body.style.overflow = "hidden")
+      : (document.body.style.overflow = "unset");
+  }, [isOpen]);
 
   return (
     <article className="group max-w-sm w-[80vw] max-h-[80vh] rounded-xl shadow-md overflow-hidden flex flex-col transform transition duration-200 hover:-translate-y-1">
@@ -73,7 +79,7 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
                 </h3>
 
                 <p
-                  className={` leading-relaxed mb-4 grow ${isChinese ? "text-xs tracking-normal" : "text-sm tracking-tight"}`}
+                  className={`leading-relaxed mb-4 grow ${isChinese ? "text-xs tracking-normal" : "text-sm tracking-tight"}`}
                 >
                   {description}
                 </p>
