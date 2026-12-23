@@ -1,4 +1,4 @@
-import { useState, useEffect, ReactNode, MouseEvent } from "react";
+import React, { useState, useEffect, ReactNode, MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 
 interface DropdownProps {
@@ -39,6 +39,7 @@ export const Dropdown = ({
     <div className="relative inline-block font-sans bg-(--nav-bg)">
       <button
         onClick={toggleDropdown}
+        onBlur={() => setTimeout(() => setIsOpen(false), 150)}
         className="flex w-full items-center justify-between rounded-sm border px-1 text-[12px] font-medium shadow-sm transition-all focus:outline-none focus:ring-2"
       >
         <span className="font-semibold uppercase tracking-wider">
@@ -61,7 +62,9 @@ export const Dropdown = ({
 
       {isOpen && isScrolled && (
         <ul
-          onClick={handleMenuClick}
+          onClick={(e) => {
+            handleMenuClick;
+          }}
           className="absolute flex flex-col z-15 bg-(--nav-bg) left-0 w-max max-h-60 rounded-lg border p-1 ring ring-opacity-5 bottom-full mb-1.5 md:bottom-auto md:top-full md:mb-0 md:mt-1.5"
         >
           {children}
