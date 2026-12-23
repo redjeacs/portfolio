@@ -14,6 +14,16 @@ html {
   font-size: 30px;
 }
 
+::-webkit-scrollbar {
+  width: 4px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--badge-accent);
+  border-radius: 10px;
+}
+
 :root[data-theme="light"] {
   background-color: #fbf7f4;
   color: #322521;
