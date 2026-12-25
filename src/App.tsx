@@ -1,5 +1,4 @@
 import Skills from "./components/skills/Skills";
-import Contacts from "./components/Contacts";
 import Navigation from "./components/Navigation";
 import Projects from "./components/projects/Projects";
 import HeroToAbout from "./components/HeroToAbout";
@@ -15,7 +14,6 @@ function App() {
         </ViewProvider>
         <Projects />
         <Skills />
-        <Contacts />
       </main>
     </>
   );
