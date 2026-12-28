@@ -154,13 +154,13 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
                   )}
 
                   {/* Action Buttons */}
-                  <div className="flex gap-3 mt-auto">
+                  <div className="flex flex-wrap gap-3 mt-auto">
                     {demo && (
                       <a
                         href={demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 text-center py-2.5 px-4 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition duration-150"
+                        className="flex-1 text-center px-1.5 py-2 text-[20px] md:text-md font-medium whitespace-nowrap text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition duration-150"
                       >
                         Live Demo
                       </a>
@@ -170,7 +170,7 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
                         href={github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 text-center py-2.5 px-4 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition duration-150"
+                        className="flex-1 text-center px-1.5 py-2 text-[20px] md:text-md font-medium whitespace-nowrap text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition duration-150"
                       >
                         GitHub
                       </a>
