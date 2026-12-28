@@ -93,7 +93,7 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative grid grid-rows-[2fr_3fr] w-full max-w-2xl h-[85dvh] overflow-hidden rounded-2xl bg-(--nav-bg) shadow-2xl border border-(--badge-border)"
+              className="relative grid grid-rows-[2fr_3fr] w-full max-w-2xl h-[80vh] overflow-hidden rounded-2xl bg-(--nav-bg) shadow-2xl border border-(--badge-border)"
             >
               {/* Floating Close Button */}
               <button
@@ -114,65 +114,68 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
                 />
               </div>
 
-              {/* Content Body: guaranteed 2/3 height on mobile/tablet, 1/2 width on desktop */}
-              <div className="p-5 sm:p-7 flex flex-col min-h-0 overflow-y-auto overscroll-contain">
-                <h3
-                  id="project-modal-title"
-                  className={`font-semibold mb-2 pr-8 ${
-                    isChinese
-                      ? "text-lg sm:text-xl tracking-normal"
-                      : "text-xl sm:text-2xl tracking-tight"
-                  }`}
-                >
-                  {title}
-                </h3>
+              {/* Scrollable 2/3 Grid Cell */}
+              <div className="min-h-0 overflow-y-auto overscroll-contain">
+                {/* Inner Padded Wrapper (prevents padding clipping when scrolling) */}
+                <div className="min-h-full p-5 flex flex-col">
+                  <h3
+                    id="project-modal-title"
+                    className={`font-semibold mb-2 pr-8 ${
+                      isChinese
+                        ? "text-md sm:text-lg tracking-normal"
+                        : "text-lg sm:text-xl tracking-tight"
+                    }`}
+                  >
+                    {title}
+                  </h3>
 
-                <p
-                  className={`leading-relaxed mb-5 grow ${
-                    isChinese
-                      ? "text-sm tracking-normal"
-                      : "text-sm sm:text-base tracking-tight"
-                  }`}
-                >
-                  {description}
-                </p>
+                  <p
+                    className={`leading-relaxed mb-5 grow ${
+                      isChinese
+                        ? "text-[16px] tracking-normal"
+                        : "text-[20px] lg:text-base tracking-tight"
+                    }`}
+                  >
+                    {description}
+                  </p>
 
-                {/* Tech Stack Tags */}
-                {tags?.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="bg-(--badge-bg) border border-(--badge-border) text-xs font-medium px-2.5 py-1 rounded-full"
+                  {/* Tech Stack Tags */}
+                  {tags?.length > 0 && (
+                    <div className="flex flex-wrap gap-1 mb-6">
+                      {tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="bg-(--badge-bg) border border-(--badge-border) text-[14px] md:text-md font-medium px-1.5 py-1 rounded-full"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Action Buttons */}
+                  <div className="flex gap-3 mt-auto">
+                    {demo && (
+                      <a
+                        href={demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 text-center py-2.5 px-4 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition duration-150"
                       >
-                        {tag}
-                      </span>
-                    ))}
+                        Live Demo
+                      </a>
+                    )}
+                    {github && (
+                      <a
+                        href={github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 text-center py-2.5 px-4 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition duration-150"
+                      >
+                        GitHub
+                      </a>
+                    )}
                   </div>
-                )}
-
-                {/* Action Buttons */}
-                <div className="flex flex-col sm:flex-row gap-3 mt-auto">
-                  {demo && (
-                    <a
-                      href={demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 text-center py-2.5 px-4 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition duration-150"
-                    >
-                      Live Demo
-                    </a>
-                  )}
-                  {github && (
-                    <a
-                      href={github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 text-center py-2.5 px-4 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition duration-150"
-                    >
-                      GitHub
-                    </a>
-                  )}
                 </div>
               </div>
             </div>
