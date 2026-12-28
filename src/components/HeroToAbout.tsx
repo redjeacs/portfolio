@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { useView } from "../contexts/ViewContext";
-import { Mail } from "lucide-react";
+import EmailButton from "@/utils/EmailContact";
 
 export default function HeroToAbout() {
   const { t } = useTranslation();
@@ -127,13 +127,12 @@ export default function HeroToAbout() {
                 {t("about.content")}
               </p>
               <div className="w-full flex gap-2 justify-center md:justify-start">
-                <p className="flex items-center max-w-full text-[20px] gap-1 whitespace-nowrap">
-                  <Mail className="shrink-0 w-5 h-5" />
-                </p>
+                <EmailButton />
                 <a
                   href="https://github.com/redjeacs"
                   target="_blank"
-                  className="flex items-center gap-1 whitespace-nowrap"
+                  onClick={(e) => e.stopPropagation()}
+                  className="flex items-center gap-1 whitespace-nowrap hover:scale-110"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
