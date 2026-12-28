@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { useEffect, useState } from "react";
-import ProjectPreview from "./ProjectPreview";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import ProjectPreview from "./ProjectPreview";
 
 export interface ProjectCopy {
   title: string;
@@ -22,75 +22,128 @@ interface ProjectCardProps {
 const ProjectCard = ({ config, copy }: ProjectCardProps) => {
   const { i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
 
   if (!copy) return null;
 
   const { title, description } = copy;
   const { image, gif, tags, demo, github } = config;
-
   const isChinese = i18n.language?.startsWith("zh");
 
-  useEffect(() => {
-    isOpen
-      ? (document.body.style.overflow = "hidden")
-      : (document.body.style.overflow = "unset");
-  }, [isOpen]);
+  // Ignore clicks if the user was dragging/swiping the GSAP carousel
+  const handlePointerDown = (e: React.PointerEvent) => {
+    pointerStart.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (!pointerStart.current) return;
+    const dx = Math.abs(e.clientX - pointerStart.current.x);
+    const dy = Math.abs(e.clientY - pointerStart.current.y);
+    pointerStart.current = null;
+
+    if (dx < 6 && dy < 6) {
+      setIsOpen(true);
+    }
+  };
 
   return (
-    <article className="group max-w-sm w-[80vw] max-h-[80vh] rounded-xl shadow-md overflow-hidden flex flex-col transform transition duration-200 hover:-translate-y-1">
-      <div onClick={() => setIsOpen(true)}>
+    <article className="group shrink-0 w-[82vw] sm:w-80 md:w-96 rounded-xl shadow-md overflow-hidden flex flex-col transition duration-200 hover:-translate-y-1">
+      <button
+        type="button"
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setIsOpen(true);
+          }
+        }}
+        className="w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+      >
         <ProjectPreview image={image} gif={gif} title={title} />
-      </div>
+      </button>
+
       {isOpen &&
-        // Detail Project Card Modal
         createPortal(
           <div
             role="dialog"
             aria-modal="true"
-            className="fixed inset-0 z-100 flex flex-col overflow-y-auto p-4 bg-transparent"
+            aria-labelledby="project-modal-title"
+            onClick={() => setIsOpen(false)}
+            onWheel={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs overscroll-contain"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative flex flex-col w-full h-full max-w-6xl overflow-hidden rounded-2xl bg-(--nav-bg) shadow-2xl border border-(--badge-border)"
+              className="relative grid grid-rows-[2fr_3fr] w-full max-w-2xl h-[85dvh] overflow-hidden rounded-2xl bg-(--nav-bg) shadow-2xl border border-(--badge-border)"
             >
               {/* Floating Close Button */}
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close project"
-                className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-(--stage-bg) backdrop-blur-md transition hover:bg-(--badge-bg) cursor-pointer"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-(--stage-bg) backdrop-blur-md transition hover:bg-(--badge-bg) cursor-pointer"
               >
                 ✕
               </button>
-              <div className="w-full h-48 overflow-hidden bg-(--nav-bg)">
+
+              {/* Media Section: guaranteed 1/3 height on mobile/tablet, 1/2 width on desktop */}
+              <div className="relative w-full h-full min-h-0 overflow-hidden bg-(--nav-bg)">
                 <img
                   src={image}
                   alt={`${title} preview`}
-                  className="w-full h-full object-cover transition duration-300 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
 
-              {/* Content Body */}
-              <div className="p-5 flex flex-col grow">
+              {/* Content Body: guaranteed 2/3 height on mobile/tablet, 1/2 width on desktop */}
+              <div className="p-5 sm:p-7 flex flex-col min-h-0 overflow-y-auto overscroll-contain">
                 <h3
-                  className={`font-semibold mb-2 ${isChinese ? "text-lg tracking-normal" : "text-xl tracking-tight"}`}
+                  id="project-modal-title"
+                  className={`font-semibold mb-2 pr-8 ${
+                    isChinese
+                      ? "text-lg sm:text-xl tracking-normal"
+                      : "text-xl sm:text-2xl tracking-tight"
+                  }`}
                 >
                   {title}
                 </h3>
 
                 <p
-                  className={`leading-relaxed mb-4 grow ${isChinese ? "text-xs tracking-normal" : "text-sm tracking-tight"}`}
+                  className={`leading-relaxed mb-5 grow ${
+                    isChinese
+                      ? "text-sm tracking-normal"
+                      : "text-sm sm:text-base tracking-tight"
+                  }`}
                 >
                   {description}
                 </p>
 
                 {/* Tech Stack Tags */}
-                {tags && tags.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {config.tags.map((tag, index) => (
+                {tags?.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {tags.map((tag) => (
                       <span
-                        key={index}
-                        className="bg-gray-100 text-gray-700 text-xs font-medium px-2.5 py-1 rounded-full"
+                        key={tag}
+                        className="bg-(--badge-bg) border border-(--badge-border) text-xs font-medium px-2.5 py-1 rounded-full"
                       >
                         {tag}
                       </span>
@@ -99,13 +152,13 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
                 )}
 
                 {/* Action Buttons */}
-                <div className="flex gap-3 mt-auto">
+                <div className="flex flex-col sm:flex-row gap-3 mt-auto">
                   {demo && (
                     <a
                       href={demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 text-center py-2 px-4 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition duration-150"
+                      className="flex-1 text-center py-2.5 px-4 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition duration-150"
                     >
                       Live Demo
                     </a>
@@ -115,7 +168,7 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
                       href={github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 text-center py-2 px-4 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition duration-150"
+                      className="flex-1 text-center py-2.5 px-4 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg transition duration-150"
                     >
                       GitHub
                     </a>
