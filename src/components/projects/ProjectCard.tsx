@@ -11,6 +11,7 @@ export interface ProjectCopy {
 interface ProjectCardProps {
   config: {
     image: string;
+    imageWide: string;
     gif: string;
     tags: string[];
     github: string;
@@ -44,7 +45,7 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
   if (!copy) return null;
 
   const { title, description } = copy;
-  const { image, gif, tags, demo, github } = config;
+  const { image, imageWide, gif, tags, demo, github } = config;
   const isChinese = i18n.language?.startsWith("zh");
 
   // Ignore clicks if the user was dragging/swiping the GSAP carousel
@@ -105,18 +106,21 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
                 ✕
               </button>
 
-              {/* Media Section: guaranteed 1/3 height on mobile/tablet, 1/2 width on desktop */}
+              {/* Media Section */}
               <div className="relative w-full h-full min-h-0 overflow-hidden bg-(--nav-bg)">
-                <img
-                  src={image}
-                  alt={`${title} preview`}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
+                <picture>
+                  {image && (
+                    <source media="(max-width: 639px)" srcSet={image} />
+                  )}
+                  <img
+                    src={imageWide || image}
+                    alt={`${title} preview`}
+                    className="absolute inset-0 w-full h-full object-fit"
+                  />
+                </picture>
               </div>
 
-              {/* Scrollable 2/3 Grid Cell */}
               <div className="min-h-0 overflow-y-auto overscroll-contain">
-                {/* Inner Padded Wrapper (prevents padding clipping when scrolling) */}
                 <div className="min-h-full p-2 md:p-5 flex flex-col">
                   <h3
                     id="project-modal-title"
