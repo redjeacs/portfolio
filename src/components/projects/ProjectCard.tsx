@@ -100,7 +100,7 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close project"
-                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-(--stage-bg) backdrop-blur-md transition hover:bg-(--badge-bg) cursor-pointer"
+                className="absolute top-1 right-1 sm:top-2 sm:right-2 text-xs md:text-md lg:text-lg z-10 flex h-5 w-5 md:h-6 md:w-6 lg:w-8 lg:h-8 items-center justify-center rounded-full bg-(--stage-bg) backdrop-blur-md transition hover:bg-(--badge-bg) cursor-pointer"
               >
                 ✕
               </button>
@@ -117,7 +117,7 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
               {/* Scrollable 2/3 Grid Cell */}
               <div className="min-h-0 overflow-y-auto overscroll-contain">
                 {/* Inner Padded Wrapper (prevents padding clipping when scrolling) */}
-                <div className="min-h-full p-5 flex flex-col">
+                <div className="min-h-full p-2 md:p-5 flex flex-col">
                   <h3
                     id="project-modal-title"
                     className={`font-semibold mb-2 pr-8 ${
@@ -133,7 +133,7 @@ const ProjectCard = ({ config, copy }: ProjectCardProps) => {
                     className={`leading-relaxed mb-5 grow ${
                       isChinese
                         ? "text-[16px] tracking-normal"
-                        : "text-[20px] lg:text-base tracking-tight"
+                        : "text-[16px] lg:text-base tracking-tight"
                     }`}
                   >
                     {description}
