@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { useView } from "../contexts/ViewContext";
 import EmailButton from "@/utils/EmailContact";
+import { useEffect } from "react";
 
 export default function HeroToAbout() {
   const { t } = useTranslation();
@@ -10,19 +11,27 @@ export default function HeroToAbout() {
   const MORPH_DURATION = 0.85;
   const EASE = [0.22, 1, 0.36, 1] as const;
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      toggleView();
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div
-      onClick={toggleView}
       id="heroToAbout"
-      role="button"
       tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") toggleView();
-      }}
-      className="min-h-[80vh] w-full flex items-center justify-center overflow-hidden px-4 md:px-6 mb-8 mt-14 cursor-pointer select-none"
+      className="min-h-[80vh] w-full flex items-center justify-center overflow-hidden px-4 md:px-6 mb-8 mt-14 select-none"
     >
       <div
-        className={`w-full flex items-center justify-center ${
+        role="button"
+        onClick={toggleView}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") toggleView();
+        }}
+        className={`w-full flex items-center justify-center cursor-pointer ${
           showAbout ? "max-w-4xl flex-col md:flex-row gap-5" : "flex-col gap-4"
         }`}
       >
