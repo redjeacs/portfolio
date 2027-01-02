@@ -1,12 +1,19 @@
-import { motion, AnimatePresence } from "motion/react";
+import {
+  animate,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  AnimatePresence,
+} from "motion/react";
 import { useTranslation } from "react-i18next";
 import { useView } from "../contexts/ViewContext";
 import EmailButton from "@/utils/EmailContact";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function HeroToAbout() {
   const { t } = useTranslation();
   const { showAbout, toggleView } = useView();
+  const [isHovered, setIsHovered] = useState(false);
 
   const MORPH_DURATION = 0.85;
   const EASE = [0.22, 1, 0.36, 1] as const;
@@ -31,81 +38,85 @@ export default function HeroToAbout() {
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") toggleView();
         }}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
         className={`w-full flex items-center justify-center cursor-pointer ${
           showAbout ? "max-w-4xl flex-col md:flex-row gap-5" : "flex-col gap-4"
         }`}
       >
-        <motion.div
-          layout
-          initial={{ opacity: 0, "--font-scale": 1 } as any}
-          animate={{
-            opacity: 1,
-            "--font-scale": showAbout ? 1.85 : 1,
-            paddingLeft: showAbout ? "0px" : "24px",
-            paddingRight: showAbout ? "0px" : "24px",
-            paddingTop: showAbout ? "0px" : "8px",
-            paddingBottom: showAbout ? "0px" : "8px",
-            width: showAbout ? "5.5rem" : "14rem",
-            height: showAbout ? "5.5rem" : "4rem",
-          }}
-          style={{
-            fontSize: "calc(clamp(1rem, 8vw, 1.875rem) * var(--font-scale, 1))",
-          }}
-          transition={{ duration: MORPH_DURATION, ease: EASE }}
-          className={`shrink-0 rounded-2xl max-w-full bg-[#C2B5A3] text-[#1E1311] font-['Amatic_SC'] font-extrabold leading-none flex items-center justify-center overflow-hidden ${
-            showAbout ? "shadow-xl tracking-tighter" : "tracking-normal"
-          }`}
-        >
-          {/* Letter J */}
-          <motion.span
-            transition={{ duration: MORPH_DURATION, ease: EASE }}
-            className="inline-block"
-          >
-            J
-          </motion.span>
-          <motion.span
-            initial={false}
+        <GradientBorder isHovered={isHovered} className="rounded-2xl">
+          <motion.div
+            layout
+            initial={{ opacity: 0, "--font-scale": 1 } as any}
             animate={{
-              width: showAbout ? 0 : "auto",
-              opacity: showAbout ? 0 : 1,
+              opacity: 1,
+              "--font-scale": showAbout ? 1.85 : 1,
+              paddingLeft: showAbout ? "0px" : "24px",
+              paddingRight: showAbout ? "0px" : "24px",
+              paddingTop: showAbout ? "0px" : "8px",
+              paddingBottom: showAbout ? "0px" : "8px",
+              width: showAbout ? "5.5rem" : "14rem",
+              height: showAbout ? "5.5rem" : "4rem",
             }}
-            transition={{
-              width: { duration: MORPH_DURATION * 0.8, ease: EASE },
-              opacity: {
-                duration: MORPH_DURATION * 0.4,
-                delay: showAbout ? 0 : MORPH_DURATION * 0.7,
-              },
+            style={{
+              fontSize:
+                "calc(clamp(1rem, 8vw, 1.875rem) * var(--font-scale, 1))",
             }}
-            className="inline-block overflow-hidden whitespace-pre"
-          >
-            erry{" "}
-          </motion.span>
-
-          {/* Letter C */}
-          <motion.span
             transition={{ duration: MORPH_DURATION, ease: EASE }}
-            className="inline-block"
+            className={`shrink-0 rounded-2xl max-w-full bg-[#C2B5A3] text-[#1E1311] font-['Amatic_SC'] font-extrabold leading-none flex items-center justify-center overflow-hidden ${
+              showAbout ? "shadow-xl tracking-tighter" : "tracking-normal"
+            }`}
           >
-            C
-          </motion.span>
-          <motion.span
-            initial={false}
-            animate={{
-              width: showAbout ? 0 : "auto",
-              opacity: showAbout ? 0 : 1,
-            }}
-            transition={{
-              width: { duration: MORPH_DURATION * 0.8, ease: EASE },
-              opacity: {
-                duration: MORPH_DURATION * 0.4,
-                delay: showAbout ? 0 : MORPH_DURATION * 0.7,
-              },
-            }}
-            className="inline-block overflow-hidden whitespace-nowrap"
-          >
-            hang
-          </motion.span>
-        </motion.div>
+            {/* Letter J */}
+            <motion.span
+              transition={{ duration: MORPH_DURATION, ease: EASE }}
+              className="inline-block"
+            >
+              J
+            </motion.span>
+            <motion.span
+              initial={false}
+              animate={{
+                width: showAbout ? 0 : "auto",
+                opacity: showAbout ? 0 : 1,
+              }}
+              transition={{
+                width: { duration: MORPH_DURATION * 0.8, ease: EASE },
+                opacity: {
+                  duration: MORPH_DURATION * 0.4,
+                  delay: showAbout ? 0 : MORPH_DURATION * 0.7,
+                },
+              }}
+              className="inline-block overflow-hidden whitespace-pre"
+            >
+              erry{" "}
+            </motion.span>
+            {/* Letter C */}
+            <motion.span
+              transition={{ duration: MORPH_DURATION, ease: EASE }}
+              className="inline-block"
+            >
+              C
+            </motion.span>
+            <motion.span
+              initial={false}
+              animate={{
+                width: showAbout ? 0 : "auto",
+                opacity: showAbout ? 0 : 1,
+              }}
+              transition={{
+                width: { duration: MORPH_DURATION * 0.8, ease: EASE },
+                opacity: {
+                  duration: MORPH_DURATION * 0.4,
+                  delay: showAbout ? 0 : MORPH_DURATION * 0.7,
+                },
+              }}
+              className="inline-block overflow-hidden whitespace-nowrap"
+            >
+              hang
+            </motion.span>
+          </motion.div>
+        </GradientBorder>
 
         <AnimatePresence mode="popLayout">
           {showAbout && (
@@ -157,6 +168,48 @@ export default function HeroToAbout() {
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+type GradientBorderProps = React.HTMLAttributes<HTMLDivElement> & {
+  duration?: number;
+  isHovered: boolean;
+};
+
+function GradientBorder({
+  className = "",
+  children,
+  duration = 3,
+  isHovered = false,
+}: GradientBorderProps) {
+  if (!isHovered) return <div>{children}</div>;
+  const turn = useMotionValue(0);
+
+  useEffect(() => {
+    animate(turn, 1, {
+      ease: "linear",
+      duration,
+      repeat: Infinity,
+    });
+  }, [duration, turn]);
+
+  const gradient = useMotionTemplate`conic-gradient(from ${turn}turn, transparent 0%, #f472b600 5%, #f472b600 10%, #c084fc 18%, #818cf8 26%, #38bdf8 34%, #2dd4bf 42%, #fbbf24 46%, #fbbf2400 52%, transparent 56%`;
+  return (
+    <div className={`relative p-0.5 ${className}`}>
+      <motion.div
+        style={{
+          backgroundImage: gradient,
+        }}
+        className="absolute inset-0 rounded-[inherit]"
+      ></motion.div>
+      <div className="relative rounded-[inherit] overflow-hidden">
+        <div className="relative">{children}</div>
+        <motion.div
+          style={{ backgroundImage: gradient }}
+          className="glow-spill-mask opacity-70 blur-2xl pointer-events-none absolute inset-[-40] z-10 overflow-hidden"
+        ></motion.div>
       </div>
     </div>
   );
