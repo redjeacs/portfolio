@@ -184,7 +184,6 @@ function GradientBorder({
   duration = 3,
   isHovered = false,
 }: GradientBorderProps) {
-  if (!isHovered) return <div>{children}</div>;
   const turn = useMotionValue(0);
 
   useEffect(() => {
@@ -202,7 +201,7 @@ function GradientBorder({
         style={{
           backgroundImage: gradient,
         }}
-        className="absolute inset-0 rounded-[inherit]"
+        className={`absolute inset-0 rounded-[inherit] ${isHovered ? "opacity-100" : "opacity-0"}`}
       ></motion.div>
       <div className="relative rounded-[inherit] overflow-hidden">
         <div className="relative">{children}</div>
